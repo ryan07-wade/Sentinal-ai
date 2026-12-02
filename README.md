@@ -31,6 +31,9 @@ The UI is a Streamlit dashboard that runs locally on your laptop – no live pac
 
 Note: This is a batch‑processing demo. Real‑time IDS (e.g., live packet capture) would require kernel‑level libraries (Scapy, AF_PACKET, eBPF) and is out of scope for this beginner project.
 
+
+
+
 2️⃣ Project Architecture
 sentinel-ai/
 │
@@ -60,6 +63,9 @@ src/app.py
    ├─ calls src.data_engineering.py → load & clean CSV
    ├─ calls src.model.py → train / load RandomForest model
    └─ calls src.security.py → risk scoring, explanations, report generation
+
+
+
 3️⃣ Folder Structure (explained)
 Folder	Purpose
 data/raw/	Raw CSV files you upload (e.g., cybersecurity_attacks.csv). Never edit files inside this folder – just drop a new file here.
@@ -70,6 +76,10 @@ src/	All Python source files (utils, data handling, model, security, UI).
 run.py	Small script that runs streamlit run src/app.py.
 requirements.txt	List of Python packages required to run the project.
 README.md	This file – you are reading it!
+
+
+
+
 4️⃣ Features
 Feature	Where to find it
 Upload & Predict	Dashboard → Upload & Predict page
@@ -88,6 +98,9 @@ pip	comes with Python
 Git (optional)	for cloning the repo
 Internet	to download the CIC‑IDS2017 CSV (or any similar dataset)
 Tip: Use a virtual environment so the packages stay isolated from your system Python.
+
+
+
 
 6️⃣ Setup & Installation
 6.1 Clone / download the repository
@@ -125,6 +138,10 @@ Save it as cybersecurity_attacks.csv (or any name you like) inside data/raw/:
 Move-Item .\IDS2017_FridayWorkingHours.csv .\sentinel-ai\data\raw\cybersecurity_attacks.csv
 If you prefer a different CSV, just make sure it contains the columns listed in the Data section of the README (Timestamp, Source IP, Destination IP, …, Payload) and includes a column called Label that indicates whether the flow is benign or malicious.
 
+
+
+
+
 6️⃣ Running the Application
 From the project root (sentinel-ai/), execute:
 
@@ -139,6 +156,8 @@ Local URL:  http://localhost:8501
 Network URL: http://192.168.1.42:8501
 Open the Local URL in your web browser. The dashboard will open and you will see the Dashboard page by default.
 
+
+
 7️⃣ Training a Model
 Upload your CSV file (e.g., cybersecurity_attacks.csv) using the Browse files button.
 The top‑green bar will confirm the file was loaded (e.g., “Loaded … 40000 rows × 25 columns”).
@@ -151,6 +170,8 @@ train a Random Forest with default hyper‑parameters (100 trees)
 evaluate the model and display the metrics in the Model Info tab
 persist the model and supporting artefacts in the models/ folder
 If training fails you will see an error banner (e.g., “Training failed: 'Label'”). The most common cause is a missing or mis‑named target column – see the “Why it failed” section below for details.
+
+
 
 8️⃣ Running Predictions & Risk Scoring
 After the model is trained:
@@ -166,10 +187,14 @@ Probability	Risk Level
 < 0.50	Low (even if the model says “malicious”)
 The recommended action for each risk level is shown in the table and also in the incident report.
 
+
+
 9️⃣ Incident Reports & Downloads
 Dashboard → Incident Reports page lists every .txt file that has been generated.
 You can download any report directly from that page.
 The last prediction you made also has a “Save This Report” button that creates a fresh report containing the most recent flow’s details.
+
+
 🔟 Model Information & Metrics
 The Model Info page shows:
 
@@ -182,12 +207,16 @@ Confusion Matrix	Visual table of true‑positive, false‑positive, true‑negat
 Feature Importance	Bar chart of the top‑10 features that contributed most to the model’s decisions (derived from model.feature_importances_).
 These numbers are calculated once during training and are displayed for reference. They are not recomputed on every prediction.
 
+
+
 1️⃣1️⃣ Alerts History
 The Alerts History page shows the last 50 rows you have scored in the current session.
 
 Each row shows: Time, Predicted Class, Confidence, Risk Level, Risk Score, and the recommended action.
 The Risk Level column is colour‑coded (red = High, orange = Medium, green = Low) for quick visual scanning.
 You can clear the history with the “Clear History” button.
+
+
 
 1️⃣2️⃣ Folder & File Overview (quick reference)
 Path	What you’ll find
@@ -201,6 +230,7 @@ requirements.txt	List of pip packages
 data/raw/	Place your CSV files here (e.g., cybersecurity_attacks.csv)
 models/	Auto‑created – stores random_forest.pkl, target_mapping.pkl, feature_names.pkl, label_encoder.pkl
 reports/	Auto‑created – stores incident_*.txt files
+
 12️⃣ How to Contribute
 Fork the repository on GitHub.
 Create a feature branch (git checkout -b my‑feature).
