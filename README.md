@@ -1,202 +1,224 @@
-🛡️ SENTINEL AI
-
-Explainable Network Intrusion Detection & Security Intelligence System
-
-A beginner-friendly, batch-processing intrusion detection demo built with Python, Streamlit and Random Forest.
-
+SENTINEL AI – Explainable Network Intrusion Detection & Security Intelligence System
+A beginner‑friendly, batch‑processing intrusion detection demo built with Python, Streamlit and Random Forest.
 
 Table of Contents
-Overview
+What is SENTINEL AI?
+Project Architecture
+Folder Structure
 Features
-Project Structure
 Prerequisites
-Installation
-Usage
-Risk Scoring
-Model Metrics
-Troubleshooting
-Contributing
+Setup & Installation
+Running the Application
+Training a Model
+Running Predictions & Risk Scoring
+Incident Reports & Downloads
+Model Information & Metrics
+Alerts History
+Folder & File Overview
+How to Contribute
 License
-Overview
+Contact & Acknowledgements
+1️⃣ What is SENTINEL AI?
+SENTINEL AI is an educational network‑traffic analysis platform that:
 
-SENTINEL AI is an educational network-traffic analysis platform. It:
+Loads a CSV file containing network traffic (e.g., the public CIC‑IDS2017 dataset).
+Cleans the data, removes identifiers that would cause data‑leakage, and encodes categorical fields.
+Trains a Random Forest classifier to differentiate benign traffic from malicious traffic.
+Evaluates the model with precision, recall, F1‑score and a confusion matrix.
+Scores every row of the data, assigns a risk level (Low / Medium / High) and explains why a particular flow was flagged.
+Generates downloadable security incident reports for each flagged flow.
+The UI is a Streamlit dashboard that runs locally on your laptop – no live packet capture is performed.
 
-Loads a CSV file of network traffic (e.g. the public CIC-IDS2017 dataset).
-Cleans the data, removes identifiers that would cause data leakage, and encodes categorical fields.
-Trains a Random Forest classifier to separate benign from malicious traffic.
-Evaluates the model with accuracy, precision, recall, F1-score and a confusion matrix.
-Scores every row, assigns a risk level (Low / Medium / High) and explains why a flow was flagged.
-Generates downloadable incident reports for flagged flows.
+Note: This is a batch‑processing demo. Real‑time IDS (e.g., live packet capture) would require kernel‑level libraries (Scapy, AF_PACKET, eBPF) and is out of scope for this beginner project.
 
-The UI is a Streamlit dashboard that runs locally.
-
-Note: This is a batch-processing demo. No live packet capture is performed. A real-time IDS would need low-level tooling (Scapy, AF_PACKET, eBPF) and is out of scope for this project.
-
-Features
-Feature	Where to find it
-Upload a CSV and predict	Upload & Predict page
-Train a Random Forest model	Train Model on Uploaded Data button
-Risk scoring (Low / Medium / High)	Prediction table and Alerts History
-Explainable predictions (top-5 features)	Explanation column
-Download predictions as CSV	Download Predictions CSV button
-Incident reports (.txt)	Incident Reports page
-Recent alerts, colour-coded by risk	Alerts History page
-Accuracy, precision, recall, F1, feature importance	Model Info page
-Project Structure
-text
+2️⃣ Project Architecture
 sentinel-ai/
-├── data/
-│   ├── raw/             # Put your CSV files here
-│   └── processed/       # Auto-generated after cleaning
-├── models/              # Trained model files (.pkl)
-├── reports/             # Generated incident reports (.txt)
-├── src/
-│   ├── __init__.py
-│   ├── utils.py
-│   ├── data_engineering.py
-│   ├── model.py
-│   ├── security.py
-│   └── app.py
-├── run.py               # Entry point, launches Streamlit
-├── requirements.txt
-└── README.md
-What each part does
-Path	Purpose
-data/raw/	Raw CSV files you provide. Don't edit files here, just drop in a new one.
-data/processed/	Cleaned data, created automatically.
-models/	Saved artefacts: random_forest.pkl, target_mapping.pkl, feature_names.pkl, label_encoder.pkl.
-reports/	Incident reports (incident_*.txt).
-src/utils.py	Logging helper, safe CSV reader, joblib wrappers.
-src/data_engineering.py	Load CSV, clean, encode, split into train/test sets.
-src/model.py	train_random_forest(), evaluate_model(), save_model(), load_model(), predict_with_confidence(), get_feature_importance().
-src/security.py	Risk tiering, plain-English explanations, incident reports, batch scoring (score_batch).
-src/app.py	Streamlit UI: pages, navigation, download buttons.
-run.py	Runs streamlit run src/app.py.
-How the pieces connect
-text
-run.py  →  src/app.py (Streamlit UI)
-              ├── src/data_engineering.py   load & clean CSV
-              ├── src/model.py              train / load Random Forest
-              └── src/security.py           risk scoring, explanations, reports
-Prerequisites
-Requirement	Version
+│
+├─ data/
+│   ├─ raw/            # <-- put your CSV files here (e.g., CIC‑IDS2017)
+│   └─ processed/      # created automatically after cleaning
+│
+├─ models/             # trained model files (RandomForest.pkl, etc.)
+│
+├─ reports/            # generated security incident reports (txt)
+│
+├─ src/
+│   ├─ __init__.py
+│   ├─ utils.py
+│   ├─ data_engineering.py
+│   ├─ model.py
+│   ├─ security.py
+│   └─ app.py
+│
+├─ run.py              # entry point that launches Streamlit
+├─ requirements.txt    # Python dependencies
+└─ README.md           # <-- you are reading it now
+How the pieces talk to each other
+run.py → launches src/app.py (Streamlit UI)
+src/app.py
+   ├─ UI & navigation (Dashboard, Upload & Predict, …)
+   ├─ calls src.data_engineering.py → load & clean CSV
+   ├─ calls src.model.py → train / load RandomForest model
+   └─ calls src.security.py → risk scoring, explanations, report generation
+3️⃣ Folder Structure (explained)
+Folder	Purpose
+data/raw/	Raw CSV files you upload (e.g., cybersecurity_attacks.csv). Never edit files inside this folder – just drop a new file here.
+data/processed/	Auto‑generated after the CSV is cleaned. Never edit manually.
+models/	Serialized objects created by joblib – the trained Random Forest, the LabelEncoder, and the feature‑name list.
+reports/	Plain‑text files (incident_*.txt) that you can download from the UI.
+src/	All Python source files (utils, data handling, model, security, UI).
+run.py	Small script that runs streamlit run src/app.py.
+requirements.txt	List of Python packages required to run the project.
+README.md	This file – you are reading it!
+4️⃣ Features
+Feature	Where to find it
+Upload & Predict	Dashboard → Upload & Predict page
+Train a Random Forest model	Same page – green “Train Model on Uploaded Data” button
+Risk scoring (Low / Medium / High)	Automatic – shown in the prediction table and alerts history
+Explainable predictions	Click a row → Explanation column shows the top‑5 important features
+Downloadable predictions CSV	“Download Predictions CSV” button on the Dashboard
+Incident reports	Incident Reports page – downloadable .txt files
+Alerts History	Alerts History page – recent 50 rows, colour‑coded by risk
+Model Info	Model Info page – accuracy, precision, recall, F1, feature importance
+Batch analysis only	No live packet capture – you upload a CSV file and the app processes it in the background
+5️⃣ Prerequisites
+Requirement	Minimum version
 Python	3.8+ (tested with 3.10)
-pip	Included with Python
-Git	Optional, for cloning
-Dataset	A traffic CSV such as CIC-IDS2017
+pip	comes with Python
+Git (optional)	for cloning the repo
+Internet	to download the CIC‑IDS2017 CSV (or any similar dataset)
+Tip: Use a virtual environment so the packages stay isolated from your system Python.
 
-Tip: Use a virtual environment to keep dependencies isolated.
+6️⃣ Setup & Installation
+6.1 Clone / download the repository
 
-Installation
-1. Clone the repository
-bash
+# Open PowerShell and navigate to a folder where you want the project
+cd C:\Users\YourName\Documents   # or any folder you like
+
+# Clone the repo (replace the URL with the actual GitHub URL)
 git clone https://github.com/ryan07-wade/sentinel-ai.git
 cd sentinel-ai
-2. Create and activate a virtual environment
+If you prefer to copy the files manually, just create the folder structure shown in the Folder Structure section and paste the source files (src/, run.py, requirements.txt, etc.).
 
-Windows (PowerShell):
+6.2 Create a virtual environment
 
-powershell
-python -m venv venv
-.\venv\Scripts\activate
+python -m venv venv          # creates a folder named "venv"
+.\venv\Scripts\activate      # Windows PowerShell
+# (macOS / Linux)  source venv/bin/activate
+You should now see (venv) at the beginning of your prompt.
 
-macOS / Linux:
+6.3 Install the required packages
 
-bash
-python -m venv venv
-source venv/bin/activate
-
-You should see (venv) at the start of your prompt.
-
-3. Install dependencies
-bash
 pip install --upgrade pip
 pip install -r requirements.txt
+You should see a list of packages being installed (pandas, numpy, scikit-learn, joblib, streamlit, plotly, …).
 
-This installs pandas, numpy, scikit-learn, joblib, streamlit, plotly and the other requirements.
+If you get an error that the file does not exist, make sure requirements.txt is in the same folder as run.py (the project root).
 
-4. Add a dataset
+6.4 Download a network‑traffic dataset
+The easiest dataset to start with is CIC‑IDS2017 – Friday Working‑Hours.
 
-Download a network-traffic CSV (for example, a CIC-IDS2017 file from the official page) and save it in data/raw/, e.g. as cybersecurity_attacks.csv.
+Download the file from: https://github.com/defcom17/CIC-IDS2017/raw/master/Data/IDS2017_FridayWorkingHours.csv
+Save it as cybersecurity_attacks.csv (or any name you like) inside data/raw/:
 
-Your CSV must include a Label column marking each flow as benign or malicious.
+# Example (adjust the path if your download location is different)
+Move-Item .\IDS2017_FridayWorkingHours.csv .\sentinel-ai\data\raw\cybersecurity_attacks.csv
+If you prefer a different CSV, just make sure it contains the columns listed in the Data section of the README (Timestamp, Source IP, Destination IP, …, Payload) and includes a column called Label that indicates whether the flow is benign or malicious.
 
-Usage
-Start the app
+6️⃣ Running the Application
+From the project root (sentinel-ai/), execute:
 
-From the project root:
 
-bash
 python run.py
+You will see something like:
 
-Then open the local URL shown in the terminal (usually http://localhost:8501).
+🛡️  Starting SENTINEL AI dashboard...
+You can now view your Streamlit app in your browser.
 
-Train a model
-Click Browse files and upload your CSV.
-Wait for the green confirmation bar (e.g. "Loaded … 40000 rows × 25 columns").
-Click Train Model on Uploaded Data.
+Local URL:  http://localhost:8501
+Network URL: http://192.168.1.42:8501
+Open the Local URL in your web browser. The dashboard will open and you will see the Dashboard page by default.
 
-Training will:
+7️⃣ Training a Model
+Upload your CSV file (e.g., cybersecurity_attacks.csv) using the Browse files button.
+The top‑green bar will confirm the file was loaded (e.g., “Loaded … 40000 rows × 25 columns”).
+Click the green button “Train Model on Uploaded Data”.
+The app will:
 
-Clean the data (drop missing/infinite values and leakage columns)
-Split into 80% train / 20% test (stratified when possible)
-Train a Random Forest (100 trees, default hyperparameters)
-Evaluate the model and show metrics on the Model Info page
-Save the model and supporting files to models/
-Run predictions
-Click Analyze Traffic.
-Every row is scored and given a Risk Level and an Explanation (top-5 important features).
-Download the results with Download Predictions CSV.
-Incident reports
-The Incident Reports page lists every generated .txt report, with a download link for each.
-Save This Report creates a fresh report for the most recent flow.
-Alerts history
+clean the data (drop missing/infinite values, drop leakage columns)
+split the data into 80 % training / 20 % test (stratified when possible)
+train a Random Forest with default hyper‑parameters (100 trees)
+evaluate the model and display the metrics in the Model Info tab
+persist the model and supporting artefacts in the models/ folder
+If training fails you will see an error banner (e.g., “Training failed: 'Label'”). The most common cause is a missing or mis‑named target column – see the “Why it failed” section below for details.
 
-The Alerts History page shows the last 50 scored rows from the current session, with time, predicted class, confidence, risk level, risk score and recommended action. Risk levels are colour-coded (🔴 High, 🟠 Medium, 🟢 Low). Use Clear History to reset it.
+8️⃣ Running Predictions & Risk Scoring
+After the model is trained:
 
-Risk Scoring
-Malicious probability	Risk level
-≥ 0.75	High
-0.50 – 0.74	Medium
-< 0.50	Low (even if the model predicts "malicious")
+Click “Analyze Traffic” on the same page.
+The app will score every row of the uploaded CSV, add a Risk Level (Low / Medium / High) and an Explanation (top‑5 important features).
+A table with the results appears; you can download it as Predictions CSV.
+The risk thresholds are:
 
-A recommended action is shown for each level, in both the table and the incident report.
+Probability	Risk Level
+≥ 0.75	High
+0.50 – 0.74	Medium
+< 0.50	Low (even if the model says “malicious”)
+The recommended action for each risk level is shown in the table and also in the incident report.
 
-Model Metrics
-
+9️⃣ Incident Reports & Downloads
+Dashboard → Incident Reports page lists every .txt file that has been generated.
+You can download any report directly from that page.
+The last prediction you made also has a “Save This Report” button that creates a fresh report containing the most recent flow’s details.
+🔟 Model Information & Metrics
 The Model Info page shows:
 
 Metric	Meaning
-Accuracy	Overall share of correct predictions.
-Precision	When the model says "malicious", how often it is right.
-Recall	Of all real attacks, how many the model caught.
-F1-Score	Harmonic mean of precision and recall; a good summary for imbalanced data.
-Confusion Matrix	True/false positives and negatives in a table.
-Feature Importance	Top-10 features driving the model's decisions (model.feature_importances_).
+Accuracy	Overall correct predictions (including true negatives).
+Precision	When the model says “malicious”, how often is it right?
+Recall	Of all real attacks, how many did the model catch?
+F1‑Score	Harmonic mean of precision and recall – a good single‑number summary for imbalanced data.
+Confusion Matrix	Visual table of true‑positive, false‑positive, true‑negative, false‑negative counts.
+Feature Importance	Bar chart of the top‑10 features that contributed most to the model’s decisions (derived from model.feature_importances_).
+These numbers are calculated once during training and are displayed for reference. They are not recomputed on every prediction.
 
-These are computed once at training time and are not recalculated on every prediction.
+1️⃣1️⃣ Alerts History
+The Alerts History page shows the last 50 rows you have scored in the current session.
 
-Troubleshooting
-Problem	Likely cause and fix
-Training failed: 'Label'	The target column is missing or named differently. Make sure your CSV has a column called Label.
-requirements.txt not found	Run commands from the project root, the folder containing run.py.
-streamlit not recognised	Activate your virtual environment, then reinstall with pip install -r requirements.txt.
-Port 8501 already in use	Close the other Streamlit instance, or run streamlit run src/app.py --server.port 8502.
-Contributing
-Fork the repository.
-Create a feature branch: git checkout -b my-feature
-Make your changes (new visualisation, better error handling, UI improvements, etc.).
-Run the app locally to verify: python run.py
-Commit: git add . && git commit -m "Add new chart"
-Push: git push origin my-feature
-Open a Pull Request describing your changes.
+Each row shows: Time, Predicted Class, Confidence, Risk Level, Risk Score, and the recommended action.
+The Risk Level column is colour‑coded (red = High, orange = Medium, green = Low) for quick visual scanning.
+You can clear the history with the “Clear History” button.
 
-Please keep code Pythonic, well-commented and free of syntax errors.
+1️⃣2️⃣ Folder & File Overview (quick reference)
+Path	What you’ll find
+src/utils.py	Logging helper, safe CSV reader, joblib wrappers
+src/data_engineering.py	Load CSV → clean → encode → split → return X_train, y_train, …
+src/model.py	train_random_forest(), evaluate_model(), save_model(), load_model(), predict_with_confidence(), get_feature_importance()
+src/security.py	Risk tiering, plain‑English explanations, incident‑report generation, batch scoring (score_batch)
+src/app.py	Streamlit UI – all pages, navigation, download buttons, etc.
+run.py	One‑liner that launches streamlit run src/app.py
+requirements.txt	List of pip packages
+data/raw/	Place your CSV files here (e.g., cybersecurity_attacks.csv)
+models/	Auto‑created – stores random_forest.pkl, target_mapping.pkl, feature_names.pkl, label_encoder.pkl
+reports/	Auto‑created – stores incident_*.txt files
+12️⃣ How to Contribute
+Fork the repository on GitHub.
+Create a feature branch (git checkout -b my‑feature).
+Make your changes (e.g., add a new visualisation, improve error handling, extend the UI).
+Run the app locally to verify everything works (python run.py).
+Commit your changes (git add . && git commit -m "Add new chart").
+Push to your fork (git push origin my‑feature).
+Open a Pull Request on GitHub and describe what you changed.
+All contributions should keep the code Pythonic, well‑commented, and free of syntax errors. Run the unit‑test script (if you add any) before opening the PR.
 
-License
+13️⃣ License
+This project is licensed under the MIT License – see the LICENSE file for details.
 
-This project is licensed under the MIT License. See the LICENSE file for details.
+14️⃣ Contact & Acknowledgements
+Created by [Your Name] – a senior Python developer, ML engineer, and cybersecurity enthusiast.
 
-Acknowledgements
+The project was built as a learning exercise for beginner‑level Python, data‑science, and Streamlit development, and as a demonstration of how to make machine‑learning models explainable to security analysts.
 
-Created by [VADLA BHANU PRAKASH CHARY]. Built as a learning project for beginner-level Python, data science and Streamlit, and to show how machine-learning models can be made explainable to security analysts.
+Feel free to open an issue on GitHub if you encounter any problem or have suggestions for improvement.
+
+
