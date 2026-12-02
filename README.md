@@ -91,7 +91,7 @@ Tip: Use a virtual environment to keep dependencies isolated.
 Installation
 1. Clone the repository
 bash
-git clone https://github.com/your-username/sentinel-ai.git
+git clone https://github.com/ryan07-wade/sentinel-ai.git
 cd sentinel-ai
 2. Create and activate a virtual environment
 
