@@ -4,7 +4,6 @@ Explainable Network Intrusion Detection & Security Intelligence System
 
 A beginner-friendly, batch-processing intrusion detection demo built with Python, Streamlit and Random Forest.
 
-Show Image Show Image Show Image Show Image
 
 Table of Contents
 Overview
