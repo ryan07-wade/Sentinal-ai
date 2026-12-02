@@ -18,6 +18,8 @@ Folder & File Overview
 How to Contribute
 License
 Contact & Acknowledgements
+
+
 1️⃣ What is SENTINEL AI?
 SENTINEL AI is an educational network‑traffic analysis platform that:
 
@@ -91,6 +93,8 @@ Incident reports	Incident Reports page – downloadable .txt files
 Alerts History	Alerts History page – recent 50 rows, colour‑coded by risk
 Model Info	Model Info page – accuracy, precision, recall, F1, feature importance
 Batch analysis only	No live packet capture – you upload a CSV file and the app processes it in the background
+
+
 5️⃣ Prerequisites
 Requirement	Minimum version
 Python	3.8+ (tested with 3.10)
@@ -142,7 +146,7 @@ If you prefer a different CSV, just make sure it contains the columns listed in 
 
 
 
-6️⃣ Running the Application
+ Running the Application
 From the project root (sentinel-ai/), execute:
 
 
