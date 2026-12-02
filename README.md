@@ -249,7 +249,7 @@ All contributions should keep the code Pythonic, well‑commented, and free of s
 This project is licensed under the MIT License – see the LICENSE file for details.
 
 14️⃣ Contact & Acknowledgements
-Created by [Your Name] – a senior Python developer, ML engineer, and cybersecurity enthusiast.
+Created by [VADLA BHANU PRKASH CHARY] – a senior Python developer, ML engineer, and cybersecurity enthusiast.
 
 The project was built as a learning exercise for beginner‑level Python, data‑science, and Streamlit development, and as a demonstration of how to make machine‑learning models explainable to security analysts.
 
