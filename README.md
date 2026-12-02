@@ -200,4 +200,4 @@ This project is licensed under the MIT License. See the LICENSE file for details
 
 Acknowledgements
 
-Created by [Your Name]. Built as a learning project for beginner-level Python, data science and Streamlit, and to show how machine-learning models can be made explainable to security analysts.
+Created by [VADLA BHANU PRAKASH CHARY]. Built as a learning project for beginner-level Python, data science and Streamlit, and to show how machine-learning models can be made explainable to security analysts.
